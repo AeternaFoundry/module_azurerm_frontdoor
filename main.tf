@@ -103,5 +103,15 @@ resource "azurerm_frontdoor" "frontdoors" {
       enforce_backend_pools_certificate_name_check = backend_pool_settings.value.enforce_backend_pools_certificate_name_check
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

@@ -63,6 +63,11 @@ Optional:
     - backend_pool_settings (block):
         - backend_pools_send_receive_timeout_seconds (optional)
         - enforce_backend_pools_certificate_name_check (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -135,6 +140,12 @@ EOT
       backend_pools_send_receive_timeout_seconds   = optional(number)
       enforce_backend_pools_certificate_name_check = bool
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
